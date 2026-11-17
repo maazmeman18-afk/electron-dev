@@ -126,6 +126,9 @@ export async function generateMetadata({
       title: `${category.seoTitle} | ${site.name}`,
       description: category.seoDescription,
       url: `/services/${category.slug}`,
+      // Service pages set their own Open Graph data, which replaces the
+      // site-wide default, so the share image has to be listed here too.
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${category.title} by ${site.name}` }],
     },
   };
 }

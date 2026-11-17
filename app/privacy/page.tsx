@@ -14,7 +14,8 @@ const tocItems = [
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Electron Developers collects, uses and protects your information.",
+  description:
+    "How Electron Developers collects, uses and protects the information you share through our website, enquiry form, WhatsApp, email and calls.",
   alternates: { canonical: "/privacy" },
 };
 
