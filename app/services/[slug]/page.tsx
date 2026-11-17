@@ -12,6 +12,9 @@ import { ProcessRow } from "@/components/home/ProcessRow";
 import { FlowDiagram } from "@/components/services/FlowDiagram";
 import { BeforeAfter } from "@/components/services/BeforeAfter";
 import { serviceFlows } from "@/lib/content/service-flows";
+import { serviceGuides } from "@/lib/content/service-guides";
+import { ServiceGuide } from "@/components/services/ServiceGuide";
+import { ServiceFaq } from "@/components/services/ServiceFaq";
 import { serviceCategories, serviceItemText, serviceSlugs } from "@/lib/services";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
@@ -209,6 +212,7 @@ export default async function ServicePage({
   });
 
   const flow = serviceFlows[category.slug];
+  const guide = serviceGuides[category.slug];
 
   // Structured data: the service itself and the breadcrumb trail.
   const jsonLd = {
@@ -242,6 +246,18 @@ export default async function ServicePage({
                 position: index + 1,
                 name: step.title,
                 description: step.system,
+              })),
+            },
+          ]
+        : []),
+      ...(guide
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: guide.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.q,
+                acceptedAnswer: { "@type": "Answer", text: faq.a },
               })),
             },
           ]
@@ -316,6 +332,9 @@ export default async function ServicePage({
           </>
         )}
 
+        {/* How to choose, cost factors, what to prepare (lib/content/service-guides.ts) */}
+        {guide && <ServiceGuide guide={guide} id={`${category.slug}-guide`} />}
+
         {/* What we build - FeatureGrid */}
         <div className="mt-20">
           <SectionHeading eyebrow="What we build" size="md">
@@ -345,6 +364,9 @@ export default async function ServicePage({
             </div>
           </div>
         )}
+
+        {/* FAQ (also output as FAQPage structured data above) */}
+        {guide && <ServiceFaq faqs={guide.faqs} id={`${category.slug}-faq`} />}
 
         {/* Process */}
         <ProcessRow className="mt-20 border-t border-line pt-12" />

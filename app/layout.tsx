@@ -7,6 +7,7 @@ import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { CursorLabel } from "@/components/ui/CursorLabel";
 import { ClickBurst } from "@/components/ui/ClickBurst";
 import { site } from "@/lib/site";
+import { teamMembers } from "@/lib/content/team";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -82,6 +83,20 @@ const organizationJsonLd = {
         "Google Analytics 4",
       ],
       sameAs: site.social.map((item) => item.href),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: site.email,
+        telephone: site.phones[0].href.replace("tel:", ""),
+        areaServed: "IN",
+      },
+      // The people behind the business (names and roles as on /about).
+      employee: teamMembers.map((member) => ({
+        "@type": "Person",
+        name: member.name,
+        jobTitle: member.role,
+        worksFor: { "@id": `${site.url}/#organization` },
+      })),
     },
     {
       "@type": "WebSite",

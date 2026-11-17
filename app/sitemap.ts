@@ -10,7 +10,7 @@ import { projects } from "@/lib/projects";
  */
 const LAST_MODIFIED = {
   site: "2026-11-15",
-  services: "2026-11-17",
+  services: "2026-11-17", // flows, guides and FAQs
   work: "2026-11-15",
 } as const;
 
