@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { CursorLabel } from "@/components/ui/CursorLabel";
 import { ClickBurst } from "@/components/ui/ClickBurst";
+import { Analytics } from "@/components/analytics/Analytics";
 import { site } from "@/lib/site";
 import { teamMembers } from "@/lib/content/team";
 
@@ -134,6 +135,7 @@ export default function RootLayout({
         <EnquiryModal />
         <CursorLabel />
         <ClickBurst />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

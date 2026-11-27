@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 const tocItems = [
   { label: "Information we collect", href: "#collect" },
   { label: "How we use your information", href: "#use" },
+  { label: "Analytics", href: "#analytics" },
   { label: "Sharing and disclosure", href: "#sharing" },
   { label: "Your rights", href: "#rights" },
   { label: "Contact us", href: "#contact" },
@@ -64,9 +65,13 @@ export default function PrivacyPage() {
             </h3>
             <p className="text-muted leading-relaxed">
               We collect only the information you voluntarily provide through
-              our contact form (name, email, company, service interest,
-              project description and budget range). This information is used
-              solely to respond to your enquiry.
+              our enquiry form (name, phone, email, brand, service interest,
+              project description, budget range and how you found us). When
+              you send the form, these details are saved in our own secure
+              database so no enquiry is lost, and our team is notified by
+              email. This information is used solely to respond to your
+              enquiry. If we don&rsquo;t end up working together, we delete
+              or anonymise it within 12 months.
             </p>
           </section>
 
@@ -81,12 +86,32 @@ export default function PrivacyPage() {
             </p>
           </section>
 
+          <section id="analytics" className="mt-10 border-t border-line pt-8">
+            <h3 className="font-display text-xl font-extrabold uppercase tracking-tight mb-4">
+              Analytics and how you found us
+            </h3>
+            <p className="text-muted leading-relaxed">
+              We use Google Analytics, loaded through Google Tag Manager, to
+              understand how visitors use this website, such as which pages are read and which device is used.
+              Google Analytics sets cookies and receives technical data like
+              your approximate location and browser, but not your name, phone
+              or email. Your browser also remembers, for 30 days, which link or
+              website brought you here (for example Instagram or Google
+              search), and this is added to your enquiry message so we know
+              which channels help people find us. You can block cookies and
+              site storage in your browser settings.
+            </p>
+          </section>
+
           <section id="sharing" className="mt-10 border-t border-line pt-8">
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight mb-4">
               Sharing and disclosure
             </h3>
             <p className="text-muted leading-relaxed">
-              We do not sell or share your personal data with third parties.
+              We do not sell your personal data. Apart from the website usage
+              data processed by Google Analytics, and Cloudflare Turnstile,
+              which checks that the enquiry form is sent by a person and not
+              a bot, we do not share your information with third parties.
             </p>
           </section>
 
