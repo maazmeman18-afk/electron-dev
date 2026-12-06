@@ -8,6 +8,10 @@
 //   Same for Lakshraj's admin panel (customer enquiries).
 // - Lakshraj Enterprise: the previous site's project data; the owner confirmed
 //   Electron Developers built both the front end and the back end.
+// - Electronic Wala and AstroTimex: the live sites (screenshots of public
+//   pages only). Their ERP/CRM and admin panels stay private (orders,
+//   customers, birth details) and are drawn as blanked-out layouts. Module
+//   lists still need the owner's confirmation.
 //
 // Rules: no invented results, numbers or quotes. Leave `tech` empty to hide
 // technology pills. Testimonials live in lib/testimonials.ts.
@@ -199,6 +203,165 @@ export const projects: Project[] = [
         group: "Android app",
         alt: "Gujju Bazar Android app bed category screen with budget stores, filters and prices",
         caption: "Category screens with budget stores, sort and filter",
+      },
+    ],
+  },
+  {
+    slug: "electronic-wala",
+    title: "Electronic Wala",
+    type: "Electronics e-commerce with ERP and CRM",
+    description:
+      "Online store, ERP and CRM for Electronic Wala, a Pune electronics components seller: a catalogue for makers and engineers, and one back office for the whole business.",
+    tech: [],
+    url: "https://www.electronicwala.com/",
+    image: { src: "/work/electronicwala-website-home.webp", width: 1440, height: 900 },
+    client: "Embrion Electronicwala Pvt Ltd",
+    industry: "Electronics components retail",
+    locations: "Pimpri-Chinchwad, Pune; delivers across India",
+    summary:
+      "Electronic Wala sells electronic components, development boards, sensors, tools and DIY kits to students, hobbyists and engineers. We built the electronicwala.com store and the ERP and CRM the team uses to run the business behind it, from the catalogue and orders to customers.",
+    deliverables: ["E-commerce website", "ERP", "CRM", "Admin panel"],
+    links: [{ label: "Visit electronicwala.com", href: "https://www.electronicwala.com/" }],
+    parts: [
+      {
+        title: "Website",
+        headline: "A components store makers can search",
+        visual: "store",
+        highlights: ["Sensors", "Development boards", "Batteries", "Tools"],
+        text: "A catalogue of small parts, organised so a student or an engineer finds the right one quickly.",
+        points: [
+          "Categories from basic components to development boards and DIY kits",
+          "Search across products, components and modules",
+          "Offer prices and out-of-stock labels on every product",
+          "Cart, account and checkout",
+          "Shipping, returns and refund policies where buyers look for them",
+        ],
+      },
+      {
+        title: "ERP and CRM",
+        headline: "One back office for the whole business",
+        visual: "crm",
+        highlights: ["Order received", "Stock updated", "Customer follow-up"],
+        // Confirm the module list with the owner before launch.
+        modules: ["Dashboard", "Orders", "Products", "Stock", "Purchases", "Customers", "Reports"],
+        stats: ["Orders", "Products", "Customers", "Sales"],
+        chart: "Sales by category",
+        privateNote:
+          "The ERP and CRM hold Electronic Wala's own orders, stock and customer data, so the screens stay private. This is the layout redrawn with every figure blanked out.",
+        text: "The team runs the store, the stock and their customers from one panel.",
+        points: [
+          "Manage the catalogue, categories and prices",
+          "Orders from the website in one place",
+          "Stock and purchases tracked with the catalogue",
+          "Customer records and follow-ups",
+          "Reports on sales and products",
+        ],
+      },
+    ],
+    seo: [],
+    gallery: [
+      {
+        src: "/work/electronicwala-website-home.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "electronicwala.com home page with product categories and banners for development boards, DIY kits, sensors and robotics parts",
+        caption: "Home page: categories first, then the ranges makers shop for",
+      },
+      {
+        src: "/work/electronicwala-website-categories.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "All categories page on electronicwala.com: DIY projects, modules and sensors, tools, displays, boards, wires, motors, batteries and more",
+        caption: "Every category on one page",
+      },
+      {
+        src: "/work/electronicwala-website-category.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "Module and Sensor category page on electronicwala.com with product cards, offer prices and an out-of-stock label",
+        caption: "Category pages with offer prices and stock labels",
+      },
+    ],
+  },
+  {
+    slug: "astrotimex",
+    title: "AstroTimex",
+    type: "Spiritual products store with online puja booking",
+    description:
+      "Website and admin panel for AstroTimex: rudraksha, yantras and bracelets, online pujas booked in the customer's name, and handwritten Kundli reports.",
+    tech: [],
+    url: "https://astrotimex.com/",
+    image: { src: "/work/astrotimex-website-pujas.webp", width: 1440, height: 900 },
+    client: "AstroTimex",
+    industry: "Spiritual products and services",
+    locations: "Delivers across India",
+    summary:
+      "AstroTimex sells Vedic remedies online: natural rudraksha, bracelets and Navgraha yantras, online pujas performed by pandits in the customer's name, and handwritten Kundli reports. We built the website and the admin panel the team uses to run products, bookings and orders.",
+    deliverables: ["E-commerce website", "Online booking", "Admin panel"],
+    links: [{ label: "Visit astrotimex.com", href: "https://astrotimex.com/" }],
+    parts: [
+      {
+        title: "Website",
+        headline: "A store that sells products and services",
+        visual: "store",
+        highlights: ["Online pujas", "Rudraksha", "Kundli"],
+        text: "Products, bookable pujas and a personal report in one store, each with the steps a buyer needs.",
+        points: [
+          "Shop by need, by planet or by rashi, with filters for type and price",
+          "Online puja booking with names and gotra for the sankalp",
+          "Handwritten Kundli order with birth details at checkout",
+          "Guides that explain each remedy before people buy",
+          "Order tracking, WhatsApp help and secure UPI payment",
+        ],
+      },
+      {
+        title: "Admin panel",
+        headline: "An admin panel for products and bookings",
+        visual: "admin",
+        highlights: ["Puja booked", "Kundli order received", "Guide published"],
+        // Confirm the module list with the owner before launch.
+        modules: ["Dashboard", "Orders", "Puja bookings", "Kundli orders", "Products", "Guides", "Customers"],
+        stats: ["Orders", "Bookings", "Products", "Customers"],
+        privateNote:
+          "The admin panel holds AstroTimex customers' names, gotra and birth details, so its screens stay private. This is the layout redrawn with every entry blanked out.",
+        text: "The team manages the catalogue, bookings and orders themselves.",
+        points: [
+          "Add products, pujas and categories",
+          "Puja bookings with the sankalp details",
+          "Kundli orders with birth details",
+          "Orders and delivery status",
+          "Publish guides",
+        ],
+      },
+    ],
+    seo: [],
+    gallery: [
+      {
+        src: "/work/astrotimex-website-pujas.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "Online pujas page on astrotimex.com with puja categories and filters for need, planet, rashi, type and price",
+        caption: "Online pujas by category, with filters for need, planet and rashi",
+      },
+      {
+        src: "/work/astrotimex-website-kundli.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "Handwritten Kundli product page on astrotimex.com with price, order button and a four-step process",
+        caption: "Kundli report page: how it works in four steps",
+      },
+      {
+        src: "/work/astrotimex-website-shop.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "AstroTimex shop filtered by the need Wealth, showing online pujas",
+        caption: "Shop by what matters: here, pujas for wealth",
       },
     ],
   },

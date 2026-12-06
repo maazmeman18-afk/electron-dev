@@ -160,14 +160,16 @@ export default async function ServicePage({
     "e-commerce-development": "Shop online!",
     "custom-business-software": "CRM + billing",
     "seo-and-analytics": "SEO ready",
+    "startup-launch": "Launch!",
   };
 
   // Case studies that show each service.
   const projectsByService: Record<string, string[]> = {
-    "website-development": ["lakshraj-enterprise", "gujjubazar"],
-    "e-commerce-development": ["gujjubazar"],
-    "custom-business-software": ["gujjubazar"],
+    "website-development": ["lakshraj-enterprise", "gujjubazar", "astrotimex"],
+    "e-commerce-development": ["gujjubazar", "electronic-wala", "astrotimex"],
+    "custom-business-software": ["gujjubazar", "electronic-wala", "astrotimex"],
     "seo-and-analytics": ["gujjubazar", "lakshraj-enterprise"],
+    "startup-launch": ["electronic-wala", "astrotimex", "gujjubazar"],
   };
   const relatedProjects = (projectsByService[slug] ?? [])
     .map((projectSlug) => projects.find((p) => p.slug === projectSlug))
@@ -203,6 +205,12 @@ export default async function ServicePage({
       "Local SEO and Google Business Profile": <ZapIcon className="w-5 h-5" />,
       "Google Analytics 4 and Search Console": <LayersIcon className="w-5 h-5" />,
       "Monthly SEO reports": <LayersIcon className="w-5 h-5" />,
+      "First version planning": <LayersIcon className="w-5 h-5" />,
+      "MVP web apps": <CodeIcon className="w-5 h-5" />,
+      "First website or online store": <ShoppingCartIcon className="w-5 h-5" />,
+      "Admin panel from day one": <CodeIcon className="w-5 h-5" />,
+      "Launch setup: domain, email and analytics": <ZapIcon className="w-5 h-5" />,
+      "Growth after launch": <ZapIcon className="w-5 h-5" />,
     };
     return {
       icon: iconMap[item] || <LayersIcon className="w-5 h-5" />,

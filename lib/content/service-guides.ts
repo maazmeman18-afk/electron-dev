@@ -184,4 +184,43 @@ export const serviceGuides: Record<string, ServiceGuide> = {
       { q: "What is local SEO?", a: "Local SEO helps you appear in Google Maps and \"near me\" searches, through your Google Business Profile, reviews, location pages and consistent business details across the web." },
     ],
   },
+  "startup-launch": {
+    compare: {
+      heading: "Website, online store or app first?",
+      intro: "Most new businesses ask this first. The answer depends on how customers will find you and what they do next.",
+      columns: ["Website or online store first", "App first"],
+      rows: [
+        { label: "Best for", values: ["Being found on Google, taking enquiries and selling online", "Customers who come back often, like orders, bookings or tracking"] },
+        { label: "Reach", values: ["Anyone with a browser, from search, ads and social links", "People who install it, usually after they already know you"] },
+        { label: "Time to launch", values: ["Usually the faster way to go live", "Takes longer: design and build for phones, then store approval"] },
+        { label: "Grows into", values: ["An app later, using the same admin panel and data", "Still needs a website to be found"] },
+      ],
+      rule: "Simple rule: start with a website or store so people can find and buy from you. Add an app when customers keep coming back and ask for one.",
+    },
+    costFactors: {
+      heading: "What affects the cost of a first version",
+      intro: "We quote after the planning session. These change the work involved:",
+      items: [
+        "What the first version must do on day one",
+        "Website, online store, web app, or more than one",
+        "Number of pages, products or screens",
+        "Payments, bookings, logins or other features",
+        "Whether you need an admin panel to run it",
+      ],
+      outro: "Starting small keeps the first budget low, and everything is built so it can grow.",
+    },
+    prepare: [
+      "Your idea in a few lines: who it's for and what problem it solves",
+      "Two or three businesses or apps you like, and why",
+      "Your logo and brand colours, if you have them",
+      "What you want customers to do first: call, enquire, book or buy",
+    ],
+    faqs: [
+      { q: "I only have an idea. Can you help?", a: "Yes. We start with a planning session to turn the idea into a first version: who it's for, what it must do on day one and what can wait. Then we give you a clear plan and quote." },
+      { q: "What is an MVP?", a: "An MVP, minimum viable product, is the smallest version of your product that real customers can use. It lets you launch sooner, learn what people want and spend the rest of your budget on that." },
+      { q: "Should I build a website or an app first?", a: "For most new businesses a website or online store comes first, because that's how people find you on Google and social media. An app makes sense once customers come back often." },
+      { q: "Will I be able to update it myself?", a: "Yes. We build an admin panel for the parts you change, like products, prices, services and enquiries." },
+      { q: "Can you show work like this?", a: "Yes. Our work page has the online stores, admin panels, ERP and CRM we built for Electronic Wala, AstroTimex and GUJJUBAZAR." },
+    ],
+  },
 };

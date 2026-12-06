@@ -81,6 +81,23 @@ export const serviceCategories: ServiceCategory[] = [
       "Monthly SEO reports",
     ],
   },
+  {
+    slug: "startup-launch",
+    seoTitle: "Website & App Development for Startups",
+    seoDescription:
+      "Startup launch help in Ahmedabad and Pune: plan your first version, then build and launch your website, online store or web app with tracking from day one.",
+    title: "Startup Launch",
+    description:
+      "For new businesses taking their first steps online: we help you decide what to build first, then design, build and launch it with you.",
+    items: [
+      "First version planning",
+      "MVP web apps",
+      "First website or online store",
+      "Admin panel from day one",
+      "Launch setup: domain, email and analytics",
+      "Growth after launch",
+    ],
+  },
 ];
 
 export const serviceSlugs = serviceCategories.map((c) => c.slug);
@@ -138,4 +155,16 @@ export const serviceItemText: Record<string, string> = {
     "GA4 and Search Console set up to track enquiries, calls and WhatsApp clicks, not just visits.",
   "Monthly SEO reports":
     "A monthly report on rankings, traffic and enquiries, with the work planned for next month.",
+  "Growth after launch":
+    "Monthly improvements, SEO and new features once real customers start using what you launched.",
+  "First version planning":
+    "A short planning session to turn your idea into a first version: who it is for, what it must do on day one and what can wait.",
+  "MVP web apps":
+    "A first working version of your product in the browser, built so you can show it, test it with customers and grow it.",
+  "First website or online store":
+    "A fast website or store that explains your business clearly and takes enquiries or orders from the first day.",
+  "Admin panel from day one":
+    "Manage products, prices, enquiries and orders yourself, without calling a developer for every change.",
+  "Launch setup: domain, email and analytics":
+    "Domain, business email, Google Business Profile, Analytics and Search Console set up before you go live.",
 };
