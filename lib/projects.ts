@@ -2,8 +2,10 @@
 //
 // Sources for the facts below:
 // - GUJJUBAZAR: the live site gujjubazar.com (categories, showrooms, app
-//   benefits), website and app screenshots supplied by the owner, and the CRM
-//   screenshots from the old site (company/src/assets/project_SS/Gujju_CRM).
+//   benefits), website and app screenshots supplied by the owner. The CRM
+//   screens are not published (client's sales and profit data): the case
+//   study draws a blanked-out layout instead (components/work/PrivateScreen).
+//   Same for Lakshraj's admin panel (customer enquiries).
 // - Lakshraj Enterprise: the previous site's project data; the owner confirmed
 //   Electron Developers built both the front end and the back end.
 //
@@ -24,6 +26,17 @@ export type ProjectPart = {
   visual: PartVisual;
   /** Short labels shown inside the mock-up. Illustrative UI, not data. */
   highlights: string[];
+  /**
+   * Set when the real screens stay private (client data). The case study then
+   * shows a redrawn layout with these menu names instead of screenshots.
+   */
+  modules?: string[];
+  /** Card names in the redrawn screen (figures are blanked out). */
+  stats?: string[];
+  /** Title of the shape-only chart in the redrawn screen. */
+  chart?: string;
+  /** Why the screens aren't shown. A default sentence is used when empty. */
+  privateNote?: string;
 };
 
 export type GalleryImage = ImageAsset & {
@@ -113,6 +126,11 @@ export const projects: Project[] = [
         headline: "A CRM every branch runs on",
         visual: "crm",
         highlights: ["Bill added", "Referral payout sent", "Feedback received"],
+        modules: ["Dashboard", "Billing", "Customers", "Referrals", "Command Center", "Store analytics", "Feedback"],
+        stats: ["Sales", "Customers", "Referrals", "Profit"],
+        chart: "Sales by branch",
+        privateNote:
+          "The CRM runs on Gujju Bazar's own sales, customer and profit data, so its screens stay private. Here is the layout redrawn, with every figure blanked out.",
         text: "One system for billing, customers and referrals across every branch.",
         points: [
           "Billing with branch, salesman, advance payment and delivery date",
@@ -182,30 +200,6 @@ export const projects: Project[] = [
         alt: "Gujju Bazar Android app bed category screen with budget stores, filters and prices",
         caption: "Category screens with budget stores, sort and filter",
       },
-      {
-        src: "/work/gujjubazar-crm-command-center.png",
-        width: 1567,
-        height: 982,
-        group: "CRM",
-        alt: "GUJJUBAZAR CRM Command Center with revenue, cost of goods, purchases, gross and net profit by branch and a profit and loss summary",
-        caption: "Command Center: revenue, costs and profit by branch, with a live P&L",
-      },
-      {
-        src: "/work/gujjubazar-crm-admin-dashboard.png",
-        width: 1809,
-        height: 1004,
-        group: "CRM",
-        alt: "GUJJUBAZAR CRM admin dashboard with customers, referrals, account balances, last activity by branch and salesman, and sales by branch",
-        caption: "Admin dashboard: activity by branch and salesman, sales and customer sources",
-      },
-      {
-        src: "/work/gujjubazar-crm-store-analytics.png",
-        width: 1822,
-        height: 1002,
-        group: "CRM",
-        alt: "GUJJUBAZAR store analytics dashboard with visitors, sessions, cart and checkout funnel for the website and app",
-        caption: "Store analytics: website and app traffic, sessions and the checkout funnel",
-      },
     ],
   },
   {
@@ -241,6 +235,10 @@ export const projects: Project[] = [
         headline: "An admin panel the team runs",
         visual: "admin",
         highlights: ["Enquiry answered", "Service added", "Portfolio updated", "Testimonial published"],
+        modules: ["Dashboard", "Enquiries", "Services", "Portfolio", "Reviews", "Client logos", "Admins"],
+        stats: ["Enquiries", "Services", "Portfolio", "Reviews"],
+        privateNote:
+          "The admin panel holds Lakshraj Enterprise's enquiries, with their customers' names and numbers, so its screens stay private. Here is the layout redrawn, with every entry blanked out.",
         text: "The team updates the site themselves.",
         points: [
           "Manage enquiries",
@@ -272,14 +270,6 @@ export const projects: Project[] = [
         group: "Website",
         alt: "Lakshraj Enterprise services page listing construction materials such as high-grade sand with a quote button",
         caption: "Services: each material with details and a Get a Quote button",
-      },
-      {
-        src: "/work/lakshraj-admin-dashboard.png",
-        width: 1797,
-        height: 995,
-        group: "Admin panel",
-        alt: "Lakshraj Enterprise admin panel dashboard with enquiries, services, portfolio, reviews, admins and clients",
-        caption: "Admin panel: enquiries, services, portfolio, reviews, client logos and admins",
       },
     ],
   },
