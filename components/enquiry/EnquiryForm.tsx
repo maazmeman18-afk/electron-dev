@@ -1,7 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type CSSProperties } from "react";
 import { site } from "@/lib/site";
+import { describeTouch, getAttribution, sameTouch } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
+import { sendLead } from "@/lib/leads";
+import { Turnstile } from "@/components/enquiry/Turnstile";
 
 type Answers = {
   name: string;
@@ -14,6 +19,7 @@ type Answers = {
   website: string;
   stage: string;
   budget: string;
+  foundUs: string;
 };
 
 const EMPTY: Answers = {
@@ -27,6 +33,7 @@ const EMPTY: Answers = {
   website: "",
   stage: "",
   budget: "",
+  foundUs: "",
 };
 
 const LOOKING_FOR = [
@@ -53,6 +60,15 @@ const BUDGETS = [
   "₹50,000 – ₹1,50,000",
   "₹1,50,000 – ₹5,00,000",
   "Over ₹5,00,000",
+];
+
+const FOUND_US = [
+  "Instagram",
+  "Google search",
+  "Google Maps",
+  "Friend or client",
+  "ChatGPT or another AI",
+  "Other",
 ];
 
 const MAX_WORDS = 120;
@@ -133,6 +149,15 @@ function buildMessage(a: Answers) {
     "About the business:",
     a.about.trim(),
   ];
+  // Where the visitor came from, so we know which channels bring enquiries.
+  const attribution = getAttribution();
+  lines.push("", `How they found us: ${a.foundUs || "Not shared"}`);
+  if (attribution) {
+    lines.push(`Source: ${describeTouch(attribution.last)}`);
+    if (!sameTouch(attribution.first, attribution.last)) {
+      lines.push(`First visit: ${describeTouch(attribution.first)}`);
+    }
+  }
   return lines.join("\n");
 }
 
@@ -184,6 +209,10 @@ export function EnquiryForm({
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const stepRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
+  // Spam guards sent with the lead: Turnstile token and a hidden field
+  // only bots fill in.
+  const turnstileToken = useRef("");
+  const honeypot = useRef<HTMLInputElement>(null);
 
   const fallbackTitleId = useId();
   const headingId = titleId ?? fallbackTitleId;
@@ -191,6 +220,7 @@ export function EnquiryForm({
   const errorId = useId();
   const subLabelId = useId();
   const subLabel2Id = useId();
+  const subLabel3Id = useId();
 
   // Move focus into the new step, but never on first render (that would
   // scroll the contact page to the form on load).
@@ -229,14 +259,32 @@ export function EnquiryForm({
       return;
     }
     if (step < TOTAL) {
+      // Not "form_start": GA4 already sends an automatic event with that name.
+      if (step === 1) trackEvent("enquiry_start", { form: variant });
       moved.current = true;
       setDir("next");
       setStep((s) => s + 1);
       return;
     }
+    // Save the lead in our backend first (not awaited: never blocks WhatsApp).
+    sendLead({
+      ...answers,
+      form: variant,
+      turnstileToken: turnstileToken.current,
+      honeypot: honeypot.current?.value,
+    });
     const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
       buildMessage(answers)
     )}`;
+    // GA4 key event. No personal details, only what helps reporting.
+    const attribution = getAttribution();
+    trackEvent("generate_lead", {
+      form: variant,
+      found_us: answers.foundUs || "not_shared",
+      looking_for: answers.lookingFor.join(", "),
+      lead_source: attribution?.last.source,
+      lead_campaign: attribution?.last.campaign,
+    });
     window.open(url, "_blank", "noopener,noreferrer");
     setSentUrl(url);
   };
@@ -506,8 +554,34 @@ export function EnquiryForm({
                   labelledBy={subLabel2Id}
                 />
               </div>
+              <div>
+                <p
+                  id={subLabel3Id}
+                  className="mb-3 text-xs font-bold uppercase tracking-[0.2em]"
+                >
+                  How did you find us?{" "}
+                  <span className="font-medium normal-case tracking-normal text-muted">
+                    optional
+                  </span>
+                </p>
+                <Chips
+                  options={FOUND_US}
+                  selected={answers.foundUs ? [answers.foundUs] : []}
+                  onToggle={(v) => set("foundUs", answers.foundUs === v ? "" : v)}
+                  labelledBy={subLabel3Id}
+                />
+              </div>
+              <Turnstile onToken={(token) => (turnstileToken.current = token)} />
             </div>
           )}
+
+          {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label>
+              Company website
+              <input ref={honeypot} type="text" name="company_website" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </label>
+          </div>
         </div>
       </div>
 
@@ -536,6 +610,14 @@ export function EnquiryForm({
           {step < TOTAL ? "Next" : "Send on WhatsApp"}
         </button>
       </div>
+      {step === TOTAL && (
+        <p className="mt-3 text-sm text-muted">
+          We&rsquo;ll use these details only to reply about your project.{" "}
+          <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">
+            Privacy
+          </Link>
+        </p>
+      )}
     </form>
   );
 }

@@ -1,0 +1,21 @@
+# Electron Developers
+
+> Web development company in Ahmedabad and Pune, India. We build business websites (custom-coded and WordPress), e-commerce stores (Shopify and custom), and custom business software (CRM, ERP, billing, inventory), all set up for SEO and analytics. We work with businesses across India and abroad.
+
+## Services
+
+- [Website Development](https://electrondevelopers.com/services/website-development): business, corporate and WordPress websites, landing pages and custom web applications.
+- [E-commerce Development](https://electrondevelopers.com/services/e-commerce-development): Shopify and custom online stores with payments, product SEO and order management.
+- [Software Development](https://electrondevelopers.com/services/custom-business-software): custom CRM, ERP, billing, inventory, dashboards and business workflow automation.
+- [SEO & Analytics](https://electrondevelopers.com/services/seo-and-analytics): technical, on-page and local SEO, Google Business Profile, GA4 and Search Console tracking.
+
+## Work
+
+- [GUJJUBAZAR](https://electrondevelopers.com/work/gujjubazar): website, Android app and CRM for a factory-direct furniture brand with showrooms in Ahmedabad, Surat, Vadodara and Bangalore.
+- [Lakshraj Enterprise](https://electrondevelopers.com/work/lakshraj-enterprise): website and admin panel for a construction company.
+
+## Company
+
+- [About](https://electrondevelopers.com/about): the team in Ahmedabad and Pune.
+- [How we work](https://electrondevelopers.com/why-us): brief, design, build, launch and support.
+- [Contact](https://electrondevelopers.com/contact): contact@electrondevelopers.com, +91 93763 85340, WhatsApp.

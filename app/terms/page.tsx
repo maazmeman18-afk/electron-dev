@@ -16,7 +16,8 @@ const tocItems = [
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms that apply when you use the Electron Developers website and services.",
+  description:
+    "The terms that apply when you use the Electron Developers website and our website, e-commerce, software and SEO services in India and abroad.",
   alternates: { canonical: "/terms" },
 };
 

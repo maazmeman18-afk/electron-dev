@@ -26,8 +26,6 @@ export const site = {
     { label: "+91 73839 63236", href: "tel:+917383963236" },
   ],
   social: [
-    { label: "GitHub", href: "https://github.com/electron-developers6" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/electron-developers" },
     { label: "Instagram", href: "https://www.instagram.com/electron_developers/" },
   ],
 } as const;
