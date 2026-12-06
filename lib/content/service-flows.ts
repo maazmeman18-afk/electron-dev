@@ -169,4 +169,34 @@ export const serviceFlows: Record<string, ServiceFlow> = {
       note: "These are the kinds of changes SEO work brings; results depend on competition and take months, not days.",
     },
   },
+  "startup-launch": {
+    heading: "From idea to launch",
+    intro:
+      "Most new businesses don't need everything on day one. Here's how we help you get the first version live, then grow it with what customers tell you.",
+    actorLabel: "What you do",
+    systemLabel: "What we do with you",
+    steps: [
+      { title: "Idea", text: "You tell us what you want to start", actor: "Shares the idea, the customer and the problem it solves", system: "Asks the questions that shape the first version" },
+      { title: "Scope", text: "Decide what day one needs", actor: "Picks the must-haves", system: "Splits features into launch now and add later" },
+      { title: "Plan", text: "A clear plan and quote", actor: "Approves the plan", system: "Pages, screens, timeline and cost written down" },
+      { title: "Design", text: "See it before it's built", actor: "Reviews the design", system: "Designs the key pages and screens for phones first" },
+      { title: "Build", text: "Website, store or app with an admin panel", actor: "Tests the work as it's ready", system: "Builds the first version and the panel to run it" },
+      { title: "Launch", text: "Go live with tracking on", actor: "Announces the launch", system: "Domain, email, Analytics, Search Console and Google Business Profile" },
+      { title: "Learn", text: "See what customers do", actor: "Talks to the first customers", system: "Reports on visits, enquiries and orders" },
+      { title: "Grow", text: "Add what customers ask for", actor: "Decides the next step", system: "Adds features, pages and SEO one step at a time" },
+    ],
+    takeaway: "Launch the smallest version that works, measure it, then spend on what customers actually use.",
+    beforeAfter: {
+      heading: "Starting with a plan and starting without one",
+      beforeLabel: "Without a plan",
+      rows: [
+        { area: "First version", before: "Everything at once, so launch keeps moving", after: "Only what day one needs; the rest is planned for later" },
+        { area: "Budget", before: "Spent on features nobody has asked for yet", after: "Spent first on what brings customers in" },
+        { area: "Running it", before: "A developer is needed for every change", after: "An admin panel for products, prices and enquiries" },
+        { area: "Being found", before: "SEO and Google profile left for later", after: "Search, Maps and Analytics set up at launch" },
+        { area: "Next steps", before: "Based on guesses", after: "Based on what visitors and customers actually do" },
+      ],
+      note: "A plan doesn't guarantee success; it helps you spend your first budget on what matters most.",
+    },
+  },
 };

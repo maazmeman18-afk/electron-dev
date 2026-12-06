@@ -34,7 +34,7 @@ export default function ServicesPage() {
           {serviceCategories.map((category, index) => (
             <li
               key={category.slug}
-              className="card-outline reveal group relative flex flex-col overflow-hidden rounded-3xl bg-paper transition-colors duration-300 hover:bg-sand"
+              className="card-outline reveal group relative flex flex-col overflow-hidden rounded-3xl bg-paper transition-colors duration-300 hover:bg-sand lg:last:odd:col-span-2"
             >
               <div className="flex items-center justify-between gap-4 border-b-2 border-ink bg-sand px-6 py-4 sm:px-8">
                 <span className="font-display text-sm font-bold uppercase tracking-[0.2em] text-primary">

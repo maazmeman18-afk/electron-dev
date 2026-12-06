@@ -106,12 +106,12 @@ export default function AboutPage() {
         {/* Team */}
         <div className="mt-20 mb-20 sm:mt-28 sm:mb-28">
           <SectionHeading eyebrow="Team" size="md">
-            Meet the experts
+            The team behind the work
           </SectionHeading>
           <p className="mt-4 max-w-2xl text-lg text-muted">
             The people who design, build and look after your product.
           </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {teamMembers.map((member) => (
               <article
                 key={member.name}

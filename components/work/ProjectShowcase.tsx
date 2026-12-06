@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import type { Project, ProjectPart } from "@/lib/projects";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Deliverables, domainOf } from "./ProjectCards";
+import { ScreenMock } from "./PrivateScreen";
 
 /** How long each step stays on screen while the showcase plays itself. */
 const STEP_MS = 6000;
@@ -323,9 +324,17 @@ function Visual({
       <div className="dot-grid absolute inset-0" />
       {part.visual === "store" && <StoreVisual project={project} />}
       {part.visual === "app" && <AppVisual project={project} items={part.highlights} />}
-      {part.visual === "crm" && <CrmVisual project={project} items={part.highlights} />}
+      {part.modules ? (
+        // Private screens (client data): drawn in code, figures blanked out.
+        <div className="absolute inset-x-5 top-5 bottom-5 sm:inset-x-6 sm:top-6">
+          <ScreenMock part={part} compact />
+        </div>
+      ) : (
+        part.visual === "crm" && <CrmVisual project={project} items={part.highlights} />
+      )}
       {part.visual === "site" && <SiteVisual project={project} items={part.highlights} />}
       {part.visual === "admin" &&
+        !part.modules &&
         (project.gallery?.some((shot) => shot.group === "Admin panel") ? (
           <CrmVisual project={project} items={part.highlights.slice(0, 3)} group="Admin panel" label="Updated by the team" />
         ) : (

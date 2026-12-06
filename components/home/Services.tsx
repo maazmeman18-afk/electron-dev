@@ -60,6 +60,18 @@ export function Services() {
             </li>
           ))}
         </ul>
+
+        <Link
+          href="/services/startup-launch"
+          className="reveal mt-5 flex flex-col gap-2 rounded-3xl border-2 border-ink bg-paper px-6 py-5 transition-colors duration-300 hover:bg-sand sm:flex-row sm:items-center sm:justify-between sm:px-8"
+        >
+          <span className="font-display text-xl font-extrabold uppercase tracking-tight sm:text-2xl">
+            Starting up?
+          </span>
+          <span className="inline-flex items-center gap-2 font-semibold text-ink underline underline-offset-4">
+            See how we help new businesses launch <ArrowRightIcon className="text-[1rem]" />
+          </span>
+        </Link>
       </Container>
     </section>
   );

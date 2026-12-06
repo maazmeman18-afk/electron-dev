@@ -11,6 +11,7 @@ import { site } from "@/lib/site";
 import { Deliverables, domainOf } from "@/components/work/ProjectCards";
 import { Testimonials } from "@/components/work/Testimonials";
 import { ScreenGallery } from "@/components/work/ScreenGallery";
+import { PrivateProduct } from "@/components/work/PrivateScreen";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -76,6 +77,8 @@ export default async function CaseStudyPage({
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
+  // Products whose real screens stay private (client data): shown redrawn.
+  const privateParts = project.parts.filter((part) => part.modules);
   const next = projects[(index + 1) % projects.length];
 
   const facts = [
@@ -246,12 +249,15 @@ export default async function CaseStudyPage({
       )}
 
       {/* Screens */}
-      {project.gallery && project.gallery.length > 0 && (
+      {((project.gallery?.length ?? 0) > 0 || privateParts.length > 0) && (
         <section className="py-16 sm:py-24">
           <Container>
             <p className={eyebrow}>Inside the product</p>
             <h2 className={h2}>The screens behind the business</h2>
-            <ScreenGallery shots={project.gallery} />
+            {project.gallery && project.gallery.length > 0 && <ScreenGallery shots={project.gallery} />}
+            {privateParts.map((part) => (
+              <PrivateProduct key={part.title} part={part} client={project.client} />
+            ))}
           </Container>
         </section>
       )}

@@ -2,10 +2,16 @@
 //
 // Sources for the facts below:
 // - GUJJUBAZAR: the live site gujjubazar.com (categories, showrooms, app
-//   benefits), website and app screenshots supplied by the owner, and the CRM
-//   screenshots from the old site (company/src/assets/project_SS/Gujju_CRM).
+//   benefits), website and app screenshots supplied by the owner. The CRM
+//   screens are not published (client's sales and profit data): the case
+//   study draws a blanked-out layout instead (components/work/PrivateScreen).
+//   Same for Lakshraj's admin panel (customer enquiries).
 // - Lakshraj Enterprise: the previous site's project data; the owner confirmed
 //   Electron Developers built both the front end and the back end.
+// - Electronic Wala and AstroTimex: the live sites (screenshots of public
+//   pages only). Their ERP/CRM and admin panels stay private (orders,
+//   customers, birth details) and are drawn as blanked-out layouts. Module
+//   lists still need the owner's confirmation.
 //
 // Rules: no invented results, numbers or quotes. Leave `tech` empty to hide
 // technology pills. Testimonials live in lib/testimonials.ts.
@@ -24,6 +30,17 @@ export type ProjectPart = {
   visual: PartVisual;
   /** Short labels shown inside the mock-up. Illustrative UI, not data. */
   highlights: string[];
+  /**
+   * Set when the real screens stay private (client data). The case study then
+   * shows a redrawn layout with these menu names instead of screenshots.
+   */
+  modules?: string[];
+  /** Card names in the redrawn screen (figures are blanked out). */
+  stats?: string[];
+  /** Title of the shape-only chart in the redrawn screen. */
+  chart?: string;
+  /** Why the screens aren't shown. A default sentence is used when empty. */
+  privateNote?: string;
 };
 
 export type GalleryImage = ImageAsset & {
@@ -113,6 +130,11 @@ export const projects: Project[] = [
         headline: "A CRM every branch runs on",
         visual: "crm",
         highlights: ["Bill added", "Referral payout sent", "Feedback received"],
+        modules: ["Dashboard", "Billing", "Customers", "Referrals", "Command Center", "Store analytics", "Feedback"],
+        stats: ["Sales", "Customers", "Referrals", "Profit"],
+        chart: "Sales by branch",
+        privateNote:
+          "The CRM runs on Gujju Bazar's own sales, customer and profit data, so its screens stay private. Here is the layout redrawn, with every figure blanked out.",
         text: "One system for billing, customers and referrals across every branch.",
         points: [
           "Billing with branch, salesman, advance payment and delivery date",
@@ -182,29 +204,164 @@ export const projects: Project[] = [
         alt: "Gujju Bazar Android app bed category screen with budget stores, filters and prices",
         caption: "Category screens with budget stores, sort and filter",
       },
+    ],
+  },
+  {
+    slug: "electronic-wala",
+    title: "Electronic Wala",
+    type: "Electronics e-commerce with ERP and CRM",
+    description:
+      "Online store, ERP and CRM for Electronic Wala, a Pune electronics components seller: a catalogue for makers and engineers, and one back office for the whole business.",
+    tech: [],
+    url: "https://www.electronicwala.com/",
+    image: { src: "/work/electronicwala-website-home.webp", width: 1440, height: 900 },
+    client: "Embrion Electronicwala Pvt Ltd",
+    industry: "Electronics components retail",
+    locations: "Pimpri-Chinchwad, Pune; delivers across India",
+    summary:
+      "Electronic Wala sells electronic components, development boards, sensors, tools and DIY kits to students, hobbyists and engineers. We built the electronicwala.com store and the ERP and CRM the team uses to run the business behind it, from the catalogue and orders to customers.",
+    deliverables: ["E-commerce website", "ERP", "CRM", "Admin panel"],
+    links: [{ label: "Visit electronicwala.com", href: "https://www.electronicwala.com/" }],
+    parts: [
       {
-        src: "/work/gujjubazar-crm-command-center.png",
-        width: 1567,
-        height: 982,
-        group: "CRM",
-        alt: "GUJJUBAZAR CRM Command Center with revenue, cost of goods, purchases, gross and net profit by branch and a profit and loss summary",
-        caption: "Command Center: revenue, costs and profit by branch, with a live P&L",
+        title: "Website",
+        headline: "A components store makers can search",
+        visual: "store",
+        highlights: ["Sensors", "Development boards", "Batteries", "Tools"],
+        text: "A catalogue of small parts, organised so a student or an engineer finds the right one quickly.",
+        points: [
+          "Categories from basic components to development boards and DIY kits",
+          "Search across products, components and modules",
+          "Offer prices and out-of-stock labels on every product",
+          "Cart, account and checkout",
+          "Shipping, returns and refund policies where buyers look for them",
+        ],
       },
       {
-        src: "/work/gujjubazar-crm-admin-dashboard.png",
-        width: 1809,
-        height: 1004,
-        group: "CRM",
-        alt: "GUJJUBAZAR CRM admin dashboard with customers, referrals, account balances, last activity by branch and salesman, and sales by branch",
-        caption: "Admin dashboard: activity by branch and salesman, sales and customer sources",
+        title: "ERP and CRM",
+        headline: "One back office for the whole business",
+        visual: "crm",
+        highlights: ["Order received", "Stock updated", "Customer follow-up"],
+        // Confirm the module list with the owner before launch.
+        modules: ["Dashboard", "Orders", "Products", "Stock", "Purchases", "Customers", "Reports"],
+        stats: ["Orders", "Products", "Customers", "Sales"],
+        chart: "Sales by category",
+        privateNote:
+          "The ERP and CRM hold Electronic Wala's own orders, stock and customer data, so the screens stay private. This is the layout redrawn with every figure blanked out.",
+        text: "The team runs the store, the stock and their customers from one panel.",
+        points: [
+          "Manage the catalogue, categories and prices",
+          "Orders from the website in one place",
+          "Stock and purchases tracked with the catalogue",
+          "Customer records and follow-ups",
+          "Reports on sales and products",
+        ],
+      },
+    ],
+    seo: [],
+    gallery: [
+      {
+        src: "/work/electronicwala-website-home.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "electronicwala.com home page with product categories and banners for development boards, DIY kits, sensors and robotics parts",
+        caption: "Home page: categories first, then the ranges makers shop for",
       },
       {
-        src: "/work/gujjubazar-crm-store-analytics.png",
-        width: 1822,
-        height: 1002,
-        group: "CRM",
-        alt: "GUJJUBAZAR store analytics dashboard with visitors, sessions, cart and checkout funnel for the website and app",
-        caption: "Store analytics: website and app traffic, sessions and the checkout funnel",
+        src: "/work/electronicwala-website-categories.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "All categories page on electronicwala.com: DIY projects, modules and sensors, tools, displays, boards, wires, motors, batteries and more",
+        caption: "Every category on one page",
+      },
+      {
+        src: "/work/electronicwala-website-category.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "Module and Sensor category page on electronicwala.com with product cards, offer prices and an out-of-stock label",
+        caption: "Category pages with offer prices and stock labels",
+      },
+    ],
+  },
+  {
+    slug: "astrotimex",
+    title: "AstroTimex",
+    type: "Spiritual products store with online puja booking",
+    description:
+      "Website and admin panel for AstroTimex: rudraksha, yantras and bracelets, online pujas booked in the customer's name, and handwritten Kundli reports.",
+    tech: [],
+    url: "https://astrotimex.com/",
+    image: { src: "/work/astrotimex-website-pujas.webp", width: 1440, height: 900 },
+    client: "AstroTimex",
+    industry: "Spiritual products and services",
+    locations: "Delivers across India",
+    summary:
+      "AstroTimex sells Vedic remedies online: natural rudraksha, bracelets and Navgraha yantras, online pujas performed by pandits in the customer's name, and handwritten Kundli reports. We built the website and the admin panel the team uses to run products, bookings and orders.",
+    deliverables: ["E-commerce website", "Online booking", "Admin panel"],
+    links: [{ label: "Visit astrotimex.com", href: "https://astrotimex.com/" }],
+    parts: [
+      {
+        title: "Website",
+        headline: "A store that sells products and services",
+        visual: "store",
+        highlights: ["Online pujas", "Rudraksha", "Kundli"],
+        text: "Products, bookable pujas and a personal report in one store, each with the steps a buyer needs.",
+        points: [
+          "Shop by need, by planet or by rashi, with filters for type and price",
+          "Online puja booking with names and gotra for the sankalp",
+          "Handwritten Kundli order with birth details at checkout",
+          "Guides that explain each remedy before people buy",
+          "Order tracking, WhatsApp help and secure UPI payment",
+        ],
+      },
+      {
+        title: "Admin panel",
+        headline: "An admin panel for products and bookings",
+        visual: "admin",
+        highlights: ["Puja booked", "Kundli order received", "Guide published"],
+        // Confirm the module list with the owner before launch.
+        modules: ["Dashboard", "Orders", "Puja bookings", "Kundli orders", "Products", "Guides", "Customers"],
+        stats: ["Orders", "Bookings", "Products", "Customers"],
+        privateNote:
+          "The admin panel holds AstroTimex customers' names, gotra and birth details, so its screens stay private. This is the layout redrawn with every entry blanked out.",
+        text: "The team manages the catalogue, bookings and orders themselves.",
+        points: [
+          "Add products, pujas and categories",
+          "Puja bookings with the sankalp details",
+          "Kundli orders with birth details",
+          "Orders and delivery status",
+          "Publish guides",
+        ],
+      },
+    ],
+    seo: [],
+    gallery: [
+      {
+        src: "/work/astrotimex-website-pujas.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "Online pujas page on astrotimex.com with puja categories and filters for need, planet, rashi, type and price",
+        caption: "Online pujas by category, with filters for need, planet and rashi",
+      },
+      {
+        src: "/work/astrotimex-website-kundli.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "Handwritten Kundli product page on astrotimex.com with price, order button and a four-step process",
+        caption: "Kundli report page: how it works in four steps",
+      },
+      {
+        src: "/work/astrotimex-website-shop.webp",
+        width: 1440,
+        height: 900,
+        group: "Website",
+        alt: "AstroTimex shop filtered by the need Wealth, showing online pujas",
+        caption: "Shop by what matters: here, pujas for wealth",
       },
     ],
   },
@@ -241,6 +398,10 @@ export const projects: Project[] = [
         headline: "An admin panel the team runs",
         visual: "admin",
         highlights: ["Enquiry answered", "Service added", "Portfolio updated", "Testimonial published"],
+        modules: ["Dashboard", "Enquiries", "Services", "Portfolio", "Reviews", "Client logos", "Admins"],
+        stats: ["Enquiries", "Services", "Portfolio", "Reviews"],
+        privateNote:
+          "The admin panel holds Lakshraj Enterprise's enquiries, with their customers' names and numbers, so its screens stay private. Here is the layout redrawn, with every entry blanked out.",
         text: "The team updates the site themselves.",
         points: [
           "Manage enquiries",
@@ -272,14 +433,6 @@ export const projects: Project[] = [
         group: "Website",
         alt: "Lakshraj Enterprise services page listing construction materials such as high-grade sand with a quote button",
         caption: "Services: each material with details and a Get a Quote button",
-      },
-      {
-        src: "/work/lakshraj-admin-dashboard.png",
-        width: 1797,
-        height: 995,
-        group: "Admin panel",
-        alt: "Lakshraj Enterprise admin panel dashboard with enquiries, services, portfolio, reviews, admins and clients",
-        caption: "Admin panel: enquiries, services, portfolio, reviews, client logos and admins",
       },
     ],
   },
