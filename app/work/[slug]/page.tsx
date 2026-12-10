@@ -6,21 +6,23 @@ import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Tag } from "@/components/ui/Tag";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { projects, retiredProjectSlugs } from "@/lib/projects";
+import { retiredProjectSlugs } from "@/lib/projects";
+import { getProjects } from "@/lib/cms";
 import { site } from "@/lib/site";
 import { Deliverables, domainOf } from "@/components/work/ProjectCards";
 import { Testimonials } from "@/components/work/Testimonials";
 import { ScreenGallery } from "@/components/work/ScreenGallery";
 import { PrivateProduct } from "@/components/work/PrivateScreen";
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((project) => ({ slug: project.slug }));
 }
 
 // Every real case study is prerendered above, so navigating to one is already
 // instant. Reading `params` only "blocks" for unknown slugs, where the page
 // must answer with a real redirect (308) or 404 before streaming, so a
-// <Suspense> fallback would be wrong here. No data is fetched.
+// <Suspense> fallback would be wrong here. Content comes from `use cache`
+// functions (lib/cms.ts), so it is part of the prerender.
 export const instant = false;
 
 export async function generateMetadata({
@@ -29,18 +31,19 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = (await getProjects()).find((p) => p.slug === slug);
   if (!project) return { title: "Project not found" };
+  const description = project.seoDescription ?? project.description;
   return {
-    title: `${project.title} Case Study`,
-    description: project.description,
+    title: project.seoTitle ?? `${project.title} Case Study`,
+    description,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
       siteName: site.name,
       locale: "en_IN",
       title: `${project.title} Case Study | ${site.name}`,
-      description: project.description,
+      description,
       url: `/work/${project.slug}`,
       images: [{ url: project.image.src, width: project.image.width, height: project.image.height }],
     },
@@ -74,6 +77,7 @@ export default async function CaseStudyPage({
   // Projects removed from the site send visitors to the work page.
   if (retiredProjectSlugs.includes(slug)) permanentRedirect("/work");
 
+  const projects = await getProjects();
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];

@@ -98,7 +98,12 @@ export default function PrivacyPage() {
               or email. Your browser also remembers, for 30 days, which link or
               website brought you here (for example Instagram or Google
               search), and this is added to your enquiry message so we know
-              which channels help people find us. You can block cookies and
+              which channels help people find us. Our own server also records
+              an anonymous visit history: a random ID stored in your browser
+              for 30 days, the pages you open and the enquiry form steps you
+              reach, with no name, phone or email. If you send an enquiry,
+              this history is linked to it so we can see what you read first;
+              otherwise it is deleted after 90 days. You can block cookies and
               site storage in your browser settings.
             </p>
           </section>

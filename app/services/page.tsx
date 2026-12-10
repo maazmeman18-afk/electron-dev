@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import Link from "next/link";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { serviceCategories } from "@/lib/services";
+import { getServices } from "@/lib/cms";
 import { ProcessRow } from "@/components/home/ProcessRow";
 
 export const metadata: Metadata = {
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const serviceCategories = await getServices();
   return (
     <section className="py-20 sm:py-28">
       <Container>

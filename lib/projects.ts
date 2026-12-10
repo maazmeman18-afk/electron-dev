@@ -74,6 +74,9 @@ export type Project = {
   /** SEO and analytics work done for this client. Confirm before launch. */
   seo: string[];
   gallery?: GalleryImage[];
+  /** Search title and description set in the admin (API only). */
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 export const projects: Project[] = [

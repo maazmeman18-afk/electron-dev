@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { describeTouch, getAttribution, sameTouch } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { sendLead } from "@/lib/leads";
+import { trackVisit } from "@/lib/visitor";
 import { Turnstile } from "@/components/enquiry/Turnstile";
 
 type Answers = {
@@ -261,6 +262,8 @@ export function EnquiryForm({
     if (step < TOTAL) {
       // Not "form_start": GA4 already sends an automatic event with that name.
       if (step === 1) trackEvent("enquiry_start", { form: variant });
+      // Funnel for our backend: the step they just reached.
+      trackVisit("form_step", { step: step + 1, form: variant });
       moved.current = true;
       setDir("next");
       setStep((s) => s + 1);
@@ -285,6 +288,8 @@ export function EnquiryForm({
       lead_source: attribution?.last.source,
       lead_campaign: attribution?.last.campaign,
     });
+    trackVisit("form_submit", { form: variant });
+    trackVisit("whatsapp_open", { form: variant, label: "enquiry form", now: true });
     window.open(url, "_blank", "noopener,noreferrer");
     setSentUrl(url);
   };

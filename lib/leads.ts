@@ -1,4 +1,5 @@
 import { getAttribution } from "@/lib/attribution";
+import { getVisitorId } from "@/lib/visitor";
 
 /**
  * Sends an enquiry to the Laravel backend (POST /api/v1/leads), so every
@@ -45,6 +46,8 @@ export function sendLead(lead: LeadInput) {
     attribution: getAttribution(),
     form: lead.form,
     page_url: window.location.pathname,
+    // Links the anonymous pages visited before enquiring (lib/visitor.ts).
+    visitor_id: getVisitorId(),
     turnstile_token: lead.turnstileToken || null,
     company_website: lead.honeypot ?? "",
   };
