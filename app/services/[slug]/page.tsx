@@ -11,13 +11,10 @@ import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { ProcessRow } from "@/components/home/ProcessRow";
 import { FlowDiagram } from "@/components/services/FlowDiagram";
 import { BeforeAfter } from "@/components/services/BeforeAfter";
-import { serviceFlows } from "@/lib/content/service-flows";
-import { serviceGuides } from "@/lib/content/service-guides";
 import { ServiceGuide } from "@/components/services/ServiceGuide";
 import { ServiceFaq } from "@/components/services/ServiceFaq";
-import { serviceCategories, serviceItemText, serviceSlugs } from "@/lib/services";
+import { getProjects, getService, getServices } from "@/lib/cms";
 import { site } from "@/lib/site";
-import { projects } from "@/lib/projects";
 
 // Inline SVG icons for feature grid items
 function LayersIcon({ className = "" }: { className?: string }) {
@@ -97,7 +94,7 @@ function ZapIcon({ className = "" }: { className?: string }) {
 }
 
 export async function generateStaticParams() {
-  return serviceSlugs.map((slug) => ({
+  return (await getServices()).map(({ slug }) => ({
     slug,
   }));
 }
@@ -105,7 +102,8 @@ export async function generateStaticParams() {
 // Every real service page is prerendered above, so navigating to one is
 // already instant. Reading `params` only "blocks" for unknown slugs, where the
 // page must answer with a real redirect (308) or 404 before streaming, so a
-// <Suspense> fallback would be wrong here. No data is fetched.
+// <Suspense> fallback would be wrong here. Content comes from `use cache`
+// functions (lib/cms.ts), so it is part of the prerender.
 export const instant = false;
 
 export async function generateMetadata({
@@ -114,7 +112,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const category = serviceCategories.find((c) => c.slug === slug);
+  const category = await getService(slug);
   if (!category) {
     return { title: "Service not found" };
   }
@@ -148,11 +146,13 @@ export default async function ServicePage({
     permanentRedirect("/services/custom-business-software");
   }
 
-  const category = serviceCategories.find((c) => c.slug === slug);
+  const category = await getService(slug);
 
   if (!category) {
     notFound();
   }
+  const projects = await getProjects();
+  const serviceItemText = category.itemText;
 
   // Short sticker on the hero mock-up for each service. Labels, not claims.
   const heroSticker: Record<string, string> = {
@@ -219,8 +219,7 @@ export default async function ServicePage({
     };
   });
 
-  const flow = serviceFlows[category.slug];
-  const guide = serviceGuides[category.slug];
+  const { flow, guide } = category;
 
   // Structured data: the service itself and the breadcrumb trail.
   const jsonLd = {

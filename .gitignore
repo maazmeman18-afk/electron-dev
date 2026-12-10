@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Business planning docs (local only)
 /.planning/
+
+# Instagram carousel exports (regenerate with content/scripts/export-carousels.mjs)
+/content/out/

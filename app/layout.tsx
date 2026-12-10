@@ -7,8 +7,10 @@ import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { CursorLabel } from "@/components/ui/CursorLabel";
 import { ClickBurst } from "@/components/ui/ClickBurst";
 import { Analytics } from "@/components/analytics/Analytics";
+import { VisitorEvents } from "@/components/analytics/VisitorEvents";
+import { Suspense } from "react";
 import { site } from "@/lib/site";
-import { teamMembers } from "@/lib/content/team";
+import { getTeam, type TeamMember } from "@/lib/cms";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -58,7 +60,7 @@ export const viewport: Viewport = {
 // Business Profile is set up, switch @type to "ProfessionalService" (a
 // LocalBusiness type) and add the same address the profile uses.
 // Only facts that are on the site are included.
-const organizationJsonLd = {
+const organizationJsonLd = (teamMembers: TeamMember[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -108,9 +110,9 @@ const organizationJsonLd = {
       inLanguage: "en-IN",
     },
   ],
-};
+});
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -136,9 +138,12 @@ export default function RootLayout({
         <CursorLabel />
         <ClickBurst />
         <Analytics />
+        <Suspense fallback={null}>
+          <VisitorEvents />
+        </Suspense>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(await getTeam())) }}
         />
       </body>
     </html>

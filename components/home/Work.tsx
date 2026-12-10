@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { featuredProject, otherProjects } from "@/lib/projects";
+import { getShowcaseProjects } from "@/lib/cms";
 import { ProjectShowcase } from "@/components/work/ProjectShowcase";
 
-export function Work() {
+export async function Work() {
+  const { featured: featuredProject, others: otherProjects } = await getShowcaseProjects();
   return (
     <section id="work" className="border-t border-line py-20 sm:py-28">
       <Container>

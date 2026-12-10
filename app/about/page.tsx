@@ -5,7 +5,7 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { FeatureGrid } from "@/components/ui/FeatureGrid";
 import { Button } from "@/components/ui/Button";
 import { homePrinciples } from "@/lib/content/home";
-import { teamMembers } from "@/lib/content/team";
+import { getTeam } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "About Our Web Team in Ahmedabad & Pune",
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const teamMembers = await getTeam();
   return (
     <section className="py-20 sm:py-28">
       <Container>

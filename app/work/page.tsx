@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaBanner } from "@/components/ui/CtaBanner";
-import { featuredProject, otherProjects } from "@/lib/projects";
+import { getShowcaseProjects } from "@/lib/cms";
 import { ProjectShowcase } from "@/components/work/ProjectShowcase";
 import { SeoStrip } from "@/components/work/SeoStrip";
 import { Testimonials } from "@/components/work/Testimonials";
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const { featured: featuredProject, others: otherProjects } = await getShowcaseProjects();
   return (
     <>
       <section className="pb-16 pt-12 sm:pb-20 sm:pt-20">

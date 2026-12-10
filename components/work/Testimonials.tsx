@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { publishedTestimonials, type Testimonial } from "@/lib/testimonials";
+import type { Testimonial } from "@/lib/testimonials";
+import { getTestimonials } from "@/lib/cms";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/icons";
 
@@ -114,7 +115,7 @@ function Card({
  * - "large" (Our Work): the first quote full width in large type on navy,
  *   the rest as equal wide cards two across below it.
  */
-export function Testimonials({
+export async function Testimonials({
   projectSlug,
   size = "compact",
   withContainer = true,
@@ -126,6 +127,7 @@ export function Testimonials({
   withContainer?: boolean;
   className?: string;
 }) {
+  const publishedTestimonials = await getTestimonials();
   const items: Testimonial[] = projectSlug
     ? publishedTestimonials.filter((t) => t.projectSlug === projectSlug)
     : publishedTestimonials;

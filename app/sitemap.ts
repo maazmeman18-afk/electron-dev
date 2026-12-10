@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { serviceCategories } from "@/lib/services";
-import { projects } from "@/lib/projects";
+import { getProjects, getServices } from "@/lib/cms";
 
 /**
  * When each page's main content last changed (YYYY-MM-DD). Update the date
@@ -25,7 +24,8 @@ const staticRoutes: { path: string; lastModified: string }[] = [
   { path: "/terms", lastModified: LAST_MODIFIED.site },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [serviceCategories, projects] = await Promise.all([getServices(), getProjects()]);
   const baseRoutes = staticRoutes.map((route) => ({
     url: `${site.url}${route.path}`,
     lastModified: route.lastModified,
