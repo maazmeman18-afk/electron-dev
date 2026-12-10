@@ -43,8 +43,8 @@ export default function ContactPage() {
             Let&rsquo;s build something that matters.
           </SectionHeading>
           <p className="mt-6 text-lg text-muted">
-            Seven quick questions, and your answers open in WhatsApp ready to
-            send. Prefer email or a call? Use the details below.
+            Answer seven quick questions and we&rsquo;ll get back to you. Prefer
+            WhatsApp, email or a call? Use the details below.
           </p>
 
           <div className="card-outline mt-10 rounded-3xl bg-sand p-6 sm:p-8">

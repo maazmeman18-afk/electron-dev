@@ -109,7 +109,10 @@ function validate(step: number, a: Answers): string | null {
       const ok =
         digits.length === 10 ||
         (digits.length === 12 && digits.startsWith("91"));
-      return ok ? null : "Please enter a 10-digit phone number.";
+      // Same rule as the backend: Indian mobile numbers start with 6 to 9.
+      return ok && /^[6-9]/.test(digits.slice(-10))
+        ? null
+        : "Please enter a 10-digit mobile number.";
     }
     case 3:
       return a.lookingFor.length === 0 ? "Pick at least one option." : null;
@@ -207,7 +210,10 @@ export function EnquiryForm({
   const [dir, setDir] = useState<"next" | "back">("next");
   const [answers, setAnswers] = useState<Answers>(EMPTY);
   const [error, setError] = useState<string | null>(null);
-  const [sentUrl, setSentUrl] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  // "saved" = the backend has the enquiry; "unsaved" = the visitor must send it.
+  const [result, setResult] = useState<"saved" | "unsaved" | null>(null);
+  const resultRef = useRef<HTMLHeadingElement>(null);
   const stepRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   // Spam guards sent with the lead: Turnstile token and a hidden field
@@ -233,6 +239,11 @@ export function EnquiryForm({
     field?.focus();
   }, [step]);
 
+  // The form is gone after submitting: move focus to the result heading.
+  useEffect(() => {
+    if (result) resultRef.current?.focus();
+  }, [result]);
+
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => {
     setAnswers((prev) => ({ ...prev, [key]: value }));
     if (error) setError(null);
@@ -252,8 +263,9 @@ export function EnquiryForm({
     setStep((s) => Math.max(1, s - 1));
   };
 
-  const onSubmit = (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (sending) return;
     const problem = validate(step, answers);
     if (problem) {
       setError(problem);
@@ -269,29 +281,27 @@ export function EnquiryForm({
       setStep((s) => s + 1);
       return;
     }
-    // Save the lead in our backend first (not awaited: never blocks WhatsApp).
-    sendLead({
+    setSending(true);
+    const saved = await sendLead({
       ...answers,
       form: variant,
       turnstileToken: turnstileToken.current,
       honeypot: honeypot.current?.value,
     });
-    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-      buildMessage(answers)
-    )}`;
-    // GA4 key event. No personal details, only what helps reporting.
+    setSending(false);
+    // GA4 key event, only when the enquiry was saved. No personal details, only what helps reporting.
     const attribution = getAttribution();
-    trackEvent("generate_lead", {
-      form: variant,
-      found_us: answers.foundUs || "not_shared",
-      looking_for: answers.lookingFor.join(", "),
-      lead_source: attribution?.last.source,
-      lead_campaign: attribution?.last.campaign,
-    });
+    if (saved) {
+      trackEvent("generate_lead", {
+        form: variant,
+        found_us: answers.foundUs || "not_shared",
+        looking_for: answers.lookingFor.join(", "),
+        lead_source: attribution?.last.source,
+        lead_campaign: attribution?.last.campaign,
+      });
+    }
     trackVisit("form_submit", { form: variant });
-    trackVisit("whatsapp_open", { form: variant, label: "enquiry form", now: true });
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSentUrl(url);
+    setResult(saved ? "saved" : "unsaved");
   };
 
   const startOver = () => {
@@ -300,21 +310,27 @@ export function EnquiryForm({
     setStep(1);
     setDir("next");
     setError(null);
-    setSentUrl(null);
+    setResult(null);
   };
 
   const headingClass = `font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl ${
     variant === "modal" ? "pr-12" : ""
   }`;
 
-  if (sentUrl) {
+  if (result) {
+    const saved = result === "saved";
+    const firstName = answers.name.trim().split(/\s+/)[0];
+    const chat = saved
+      ? `Hi, I’m ${answers.name.trim()} from ${answers.brand.trim()}. I just sent an enquiry on your website about: ${answers.lookingFor.join(", ")}.`
+      : buildMessage(answers);
+    const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(chat)}`;
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(
       `Project enquiry: ${answers.brand.trim()}`
     )}&body=${encodeURIComponent(buildMessage(answers))}`;
     return (
-      <div className="animate-step-next" aria-live="polite">
+      <div className="animate-step-next">
         {/* Success badge: the check draws in and sparkles burst once. */}
-        <div aria-hidden="true" className="relative grid h-16 w-16 place-items-center">
+        {saved && <div aria-hidden="true" className="relative grid h-16 w-16 place-items-center">
           {Array.from({ length: 8 }, (_, i) => (
             <span
               key={i}
@@ -327,35 +343,40 @@ export function EnquiryForm({
               <path className="success-check" d="M5 12.5l4.5 4.5L19 7.5" />
             </svg>
           </span>
-        </div>
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-          All done
+        </div>}
+        <p className={`${saved ? "mt-6" : "pr-14"} text-xs font-bold uppercase tracking-[0.2em] text-primary`}>
+          {saved ? "Enquiry received" : "One more step"}
         </p>
-        <h2 id={headingId} className={`mt-4 ${headingClass}`}>
-          Almost there, {answers.name.trim().split(" ")[0]}.
+        <h2
+          ref={resultRef}
+          id={headingId}
+          tabIndex={-1}
+          className={`mt-4 focus:outline-none ${headingClass}`}
+        >
+          {saved ? `Thank you for enquiring, ${firstName}.` : `Almost there, ${firstName}.`}
         </h2>
-        <p className="mt-4 rounded-2xl border-2 border-ink bg-lime px-4 py-3 font-semibold">
-          One last step: press <span className="whitespace-nowrap">Send</span> in WhatsApp.
+        <p className="mt-4 text-lg text-muted">
+          {saved
+            ? "We’ve got your details and will get back to you soon. Want to talk sooner? Contact us on WhatsApp."
+            : "We couldn’t confirm your enquiry reached us. Please send your answers on WhatsApp or by email; they’re already filled in."}
         </p>
-        <p className="mt-3 text-muted">
-          Your answers are ready in the chat. Once you send them, our team
-          will get back to you.
-        </p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <div className="mt-8 grid gap-3">
           <a
-            href={sentUrl}
+            href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-14 w-full items-center justify-center rounded-full border-2 border-ink bg-accent px-6 text-lg font-semibold text-ink shadow-[3px_3px_0_var(--color-ink)] transition-colors duration-200 hover:bg-ink hover:text-accent"
+            className="inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 border-ink bg-accent px-6 py-2 text-center text-lg font-semibold text-ink shadow-[3px_3px_0_var(--color-ink)] transition-colors duration-200 hover:bg-ink hover:text-accent"
           >
-            Open WhatsApp again
+            {saved ? "Contact us on WhatsApp" : "Send on WhatsApp"}
           </a>
-          <a
-            href={mailto}
-            className="inline-flex h-14 w-full items-center justify-center rounded-full border-2 border-ink px-6 text-lg font-semibold transition-colors duration-200 hover:bg-ink hover:text-paper"
-          >
-            Send by email instead
-          </a>
+          {!saved && (
+            <a
+              href={mailto}
+              className="inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 border-ink px-6 py-2 text-center text-lg font-semibold transition-colors duration-200 hover:bg-ink hover:text-paper"
+            >
+              Send by email instead
+            </a>
+          )}
         </div>
         <button
           type="button"
@@ -603,16 +624,18 @@ export function EnquiryForm({
           <button
             type="button"
             onClick={goBack}
-            className="inline-flex h-14 items-center justify-center rounded-full border-2 border-ink px-6 font-semibold transition-colors duration-200 hover:bg-ink hover:text-paper active:scale-[0.97] motion-reduce:transform-none"
+            disabled={sending}
+            className="inline-flex h-14 items-center justify-center rounded-full border-2 border-ink px-6 font-semibold transition-colors duration-200 hover:bg-ink hover:text-paper active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 motion-reduce:transform-none"
           >
             Back
           </button>
         )}
         <button
           type="submit"
-          className="inline-flex h-14 flex-1 items-center justify-center whitespace-nowrap rounded-full border-2 border-ink bg-accent px-5 text-base font-bold uppercase tracking-wide text-ink sm:text-lg shadow-[3px_3px_0_var(--color-ink)] transition-[transform,background-color,color] duration-200 ease-out hover:bg-ink hover:text-accent active:scale-[0.97] motion-reduce:transform-none"
+          disabled={sending}
+          className="inline-flex h-14 flex-1 items-center justify-center whitespace-nowrap rounded-full border-2 border-ink bg-accent px-5 text-base font-bold uppercase tracking-wide text-ink sm:text-lg shadow-[3px_3px_0_var(--color-ink)] transition-[transform,background-color,color] duration-200 ease-out hover:bg-ink hover:text-accent active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 motion-reduce:transform-none"
         >
-          {step < TOTAL ? "Next" : "Send on WhatsApp"}
+          {step < TOTAL ? "Next" : sending ? "Sending…" : "Send enquiry"}
         </button>
       </div>
       {step === TOTAL && (

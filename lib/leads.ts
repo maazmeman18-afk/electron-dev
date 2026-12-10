@@ -2,14 +2,14 @@ import { getAttribution } from "@/lib/attribution";
 import { getVisitorId } from "@/lib/visitor";
 
 /**
- * Sends an enquiry to the Laravel backend (POST /api/v1/leads), so every
- * lead is saved even if the visitor never presses Send in WhatsApp.
+ * Sends an enquiry to the Laravel backend (POST /api/v1/leads) and says
+ * whether it was saved. The form shows "thank you" only on true; otherwise
+ * it asks the visitor to send their answers on WhatsApp or by email.
  *
- * Browser only. Never awaited by the form: WhatsApp must open straight away
- * (waiting would trigger the pop-up blocker) and an API problem must never
- * stop the visitor. Without NEXT_PUBLIC_API_URL nothing is sent.
+ * Browser only. Never throws.
  */
 const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+const TIMEOUT_MS = 15000;
 
 export type LeadInput = {
   name: string;
@@ -28,8 +28,8 @@ export type LeadInput = {
   honeypot?: string;
 };
 
-export function sendLead(lead: LeadInput) {
-  if (!API_URL || typeof window === "undefined") return;
+export async function sendLead(lead: LeadInput): Promise<boolean> {
+  if (!API_URL || typeof window === "undefined") return false;
 
   const body = {
     name: lead.name.trim(),
@@ -53,16 +53,16 @@ export function sendLead(lead: LeadInput) {
   };
 
   try {
-    fetch(`${API_URL}/api/v1/leads`, {
+    const res = await fetch(`${API_URL}/api/v1/leads`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(body),
-      // Lets the request finish even if the tab is left for WhatsApp.
+      // Lets the request finish even if the tab is closed.
       keepalive: true,
-    }).catch(() => {
-      // Offline or API down: the WhatsApp message still carries everything.
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    return res.ok;
   } catch {
-    // Very old browsers: same as above.
+    return false; // Offline, API down or too slow.
   }
 }
